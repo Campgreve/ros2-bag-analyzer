@@ -2,11 +2,12 @@
 
 Lightweight telemetry and timing diagnostics tool for ROS 2 bag files (`.mcap` / `.db3`).
 
-## Features (v0.1 - WIP)
-- Synthetic timestamp generator with configurable frequency, noise, and packet drop injection.
-- Pure-Python timing analysis: mean frequency (Hz), jitter (standard deviation in ms), max gap, and packet drop detection.
+## Features (v0.2)
+- Real ROS 2 bag parsing (`.mcap` / `.db3`) without payload deserialization via `rosbags`.
+- Automatic nominal rate estimation (median $\Delta t$) per topic.
+- CLI tabular diagnostics: message count, mean frequency (Hz), jitter (std dev in ms), max gap, and packet drop count.
+- Synthetic timestamp generator for unit testing and edge-case validation.
 
-## Roadmap
-- [x] Core timing & jitter metrics engine (Python)
-- [ ] Real `.mcap` / `.db3` bag parsing via `rosbags`
-- [ ] High-performance streaming parser in C++ (`mcap` library) + benchmark comparison
+## Usage
+```bash
+python src/analyzer.py path/to/ros2_bag_folder
