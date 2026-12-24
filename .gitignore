@@ -1,0 +1,5 @@
+data/
+*.mcap
+*.db3
+.venv/
+__pycache__/
